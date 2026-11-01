@@ -676,8 +676,10 @@
 }
 
 .podifai-font-btn[data-font*="Picturama"],
+.podifai-font-btn[data-font*="Snell"],
 .podifai-font-btn[data-font*="Brush Script"] {
   font-weight: normal;
+  font-style: italic;
 }
 
 .podifai-text-input {

@@ -1837,12 +1837,16 @@
       lineObj.baseFontSize = baseFontSize;
 
       const isGaramond = lineObj.font && lineObj.font.includes('Garamond');
+      const isPicturama = lineObj.font && (lineObj.font.includes('Picturama') || lineObj.font.includes('Snell') || lineObj.font.includes('Brush Script'));
       const isItalic =
         lineObj.font.includes('Chancery') ||
         lineObj.font.includes('Picturama') ||
+        lineObj.font.includes('Snell') ||
         lineObj.font.includes('Brush Script');
 
-      const resolvedFontFamily = isGaramond ? "'EB Garamond', serif" : lineObj.font;
+      const resolvedFontFamily = isGaramond
+        ? "'EB Garamond', serif"
+        : (isPicturama ? "'Picturama Founder', 'Snell Roundhand', cursive" : lineObj.font);
       const fontStyleStr = isItalic ? 'italic' : (isGaramond ? '500' : 'normal');
 
       if (!lineObj.node) {
@@ -1912,7 +1916,7 @@
       if (fontStr.includes('Garamond')) return 'EB Garamond';
       if (fontStr.includes('Chancery')) return 'Chancery';
       if (fontStr.includes('DM Serif Display')) return 'DM Serif Display';
-      if (fontStr.includes('Picturama Founder')) return 'Picturama Founder';
+      if (fontStr.includes('Picturama') || fontStr.includes('Snell')) return 'Picturama Founder';
       if (fontStr.includes('Georgia')) return 'DM Serif Display';
       if (fontStr.includes('Brush Script')) return 'Picturama Founder';
       return 'DM Serif Display';
@@ -1957,8 +1961,8 @@
                 Aa
               </button>
               <button type="button" class="podifai-font-btn ${
-                line.font.includes('Picturama Founder') || line.font.includes('Brush Script') ? 'active' : ''
-              }" data-font="'Picturama Founder', 'Brush Script MT', cursive" style="font-family: 'Picturama Founder', 'Brush Script MT', cursive; font-style: italic; font-weight: normal;" title="Picturama Founder">
+                line.font.includes('Picturama') || line.font.includes('Snell') || line.font.includes('Brush Script') ? 'active' : ''
+              }" data-font="'Picturama Founder', 'Snell Roundhand', cursive" style="font-family: 'Picturama Founder', 'Snell Roundhand', cursive; font-style: italic; font-weight: normal;" title="Picturama Founder">
                 Aa
               </button>
               <button type="button" class="podifai-font-btn ${
@@ -2795,6 +2799,8 @@
           document.fonts.load('16px "Brush Script MT"');
           document.fonts.load('italic 16px "Picturama Founder"');
           document.fonts.load('16px "Picturama Founder"');
+          document.fonts.load('italic 16px "Picturama Alternate"');
+          document.fonts.load('16px "Picturama Alternate"');
           document.fonts.load('italic 16px "Apple Chancery"');
           document.fonts.load('16px "Apple Chancery"');
         } catch (_) {}

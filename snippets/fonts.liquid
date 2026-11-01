@@ -42,6 +42,7 @@
 {% # theme-check-enable %}
 
 {{ 'apple-chancery.ttf' | asset_url | preload_tag: as: 'font', type: 'font/ttf', crossorigin: 'anonymous' }}
+{{ 'snell-roundhand.ttf' | asset_url | preload_tag: as: 'font', type: 'font/ttf', crossorigin: 'anonymous' }}
 {{ 'brush-script.ttf' | asset_url | preload_tag: as: 'font', type: 'font/ttf', crossorigin: 'anonymous' }}
 
 <style>
@@ -89,28 +90,56 @@
   }
   @font-face {
     font-family: 'Picturama Founder';
-    src: url('{{ "brush-script.ttf" | asset_url }}') format('truetype');
+    src: url('{{ "snell-roundhand.ttf" | asset_url }}') format('truetype');
     font-weight: normal;
     font-style: normal;
     font-display: swap;
   }
   @font-face {
     font-family: 'Picturama Founder';
-    src: url('{{ "brush-script.ttf" | asset_url }}') format('truetype');
+    src: url('{{ "snell-roundhand.ttf" | asset_url }}') format('truetype');
     font-weight: normal;
     font-style: italic;
     font-display: swap;
   }
   @font-face {
     font-family: 'Picturama Founder';
-    src: url('{{ "brush-script.ttf" | asset_url }}') format('truetype');
+    src: url('{{ "snell-roundhand.ttf" | asset_url }}') format('truetype');
     font-weight: 600;
     font-style: normal;
     font-display: swap;
   }
   @font-face {
     font-family: 'Picturama Founder';
-    src: url('{{ "brush-script.ttf" | asset_url }}') format('truetype');
+    src: url('{{ "snell-roundhand.ttf" | asset_url }}') format('truetype');
+    font-weight: 600;
+    font-style: italic;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'Snell Roundhand';
+    src: url('{{ "snell-roundhand.ttf" | asset_url }}') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'Snell Roundhand';
+    src: url('{{ "snell-roundhand.ttf" | asset_url }}') format('truetype');
+    font-weight: normal;
+    font-style: italic;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'Snell Roundhand';
+    src: url('{{ "snell-roundhand.ttf" | asset_url }}') format('truetype');
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'Snell Roundhand';
+    src: url('{{ "snell-roundhand.ttf" | asset_url }}') format('truetype');
     font-weight: 600;
     font-style: italic;
     font-display: swap;
